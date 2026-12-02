@@ -1,0 +1,66 @@
+name: Validate and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required pages and block the unpublished cartoon
+        run: |
+          set -eu
+          for file in index.html employer-perspective.html opportunity-perspective.html networking-perspective.html works-cited.html 404.html assets/css/styles.css assets/js/main.js; do
+            test -f "$file"
+          done
+          if grep -R "welcome-aboard" --include='*.html' .; then
+            echo "Copyrighted cartoon must not be published."
+            exit 1
+          fi
+          python3 - << 'PY'
+          import pathlib, re
+          pages = {
+            "index.html": 2,
+            "employer-perspective.html": 2,
+            "opportunity-perspective.html": 2,
+            "networking-perspective.html": 2,
+          }
+          ids = {"bls", "nace", "fuller", "lester", "nyfed"}
+          cited = pathlib.Path("works-cited.html").read_text()
+          missing = [i for i in ids if f'id="{i}"' not in cited]
+          if missing:
+            raise SystemExit(f"Missing source ids: {missing}")
+          for name, minimum in pages.items():
+            text = pathlib.Path(name).read_text()
+            found = set(re.findall(r'works-cited\.html#([a-z]+)', text))
+            if len(found) < minimum:
+              raise SystemExit(f"{name} cites {found}, need at least {minimum}")
+          print("validation ok")
+          PY
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

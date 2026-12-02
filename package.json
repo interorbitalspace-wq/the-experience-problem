@@ -1,0 +1,12 @@
+{
+  "name": "andrea-pagina",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site served for Hostinger Node.js deployment.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
