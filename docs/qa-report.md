@@ -29,7 +29,20 @@ Lighthouse 12, headless Chrome, local About page, one run after web fonts were r
 
 An earlier run, with Google Fonts still linked, scored Performance 64 because the font CSS blocked rendering for about 1 second and total blocking time was 1,530 ms. Those font requests were removed. The published pages use Palatino and Avenir Next, with Georgia and Segoe UI as fallbacks.
 
-These scores are for the local page, not a second run against the public GitHub Pages URL.
+These scores are for the local page. Lighthouse was not run a second time against the public URL.
+
+## Public site
+
+Checked after the GitHub Actions deploy of `4518020` on 1 December 2026.
+
+| URL | HTTP |
+|---|---|
+| https://interorbitalspace-wq.github.io/the-experience-problem/ | 200 |
+| employer, opportunity, networking, and works-cited pages | 200 |
+| `assets/images/new-worker.webp` and `assets/css/styles.css` | 200 |
+| `assets/images/welcome-aboard.jpg` | 404, as intended |
+
+GitHub reported `https_enforced: true`, and the live response included `strict-transport-security`. No custom domain is attached.
 
 ## Responsive
 
