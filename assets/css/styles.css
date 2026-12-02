@@ -82,19 +82,29 @@ a:hover {
   z-index: 30;
 }
 
+body.splash-on {
+  overflow: hidden;
+}
+
 .arrival {
-  min-height: 100svh;
-  min-height: 100dvh;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.4rem;
   padding: 1.5rem 1.25rem;
   text-align: center;
   background:
     radial-gradient(ellipse at center, rgba(224, 176, 58, 0.42), transparent 58%),
     #fbf4df;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.arrival.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .arrival p {
@@ -106,21 +116,6 @@ a:hover {
   font-weight: 560;
   line-height: 0.98;
   letter-spacing: -0.03em;
-}
-
-.arrival a {
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.65rem 1.2rem;
-  border: 1px solid var(--navy);
-  background: var(--gold);
-  color: var(--navy);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-decoration: none;
-  text-transform: uppercase;
 }
 
 @media (max-width: 420px) {

@@ -43,4 +43,14 @@
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
+
+  var splash = document.querySelector(".arrival");
+  if (splash) {
+    document.body.classList.add("splash-on");
+    window.setTimeout(function () {
+      splash.classList.add("is-gone");
+      splash.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("splash-on");
+    }, 2000);
+  }
 })();
